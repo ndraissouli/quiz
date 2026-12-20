@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the village whispers</title>
+<meta name="claude:search" content="A twelve-question fantasy personality quiz to answer as an original character (OC). It reveals which village superstition the character turns into three hundred years later, shows which answers caused it, and lets two players see what happens when their superstitions share a village. Styled as a cross-stitched folk sampler on red cloth.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Grenze:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--cloth:#8c1c33;--deep:#6b1126;--w:#fff6ee;--y:#ffd45e;--s:#9bdcf2;--g:#8fd08a;--p:#ffb0c0;--ink:#3d0a17}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--w);font:19px/1.45 Grenze,Georgia,serif;overflow-x:clip;
+background:repeating-linear-gradient(0deg,#0000 0 3px,#0000000f 3px 4px),repeating-linear-gradient(90deg,#0000 0 3px,#ffffff09 3px 4px),var(--cloth);min-height:100vh}
+h1,h2{font-family:"Grenze Gotisch",Grenze,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,8vw,64px)}h2{font-size:clamp(30px,5.4vw,44px)}h3{font-size:22px;font-weight:600;margin:0 0 10px}p{margin:0 0 14px}
+main{max-width:820px;margin:auto;padding:20px 18px 56px}section[hidden]{display:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.go{background:var(--y);color:var(--ink);border:0;border-radius:6px;padding:10px 24px;min-height:48px;font-weight:600;font-size:20px}
+.go:hover{background:#ffe08c}.go.alt{background:none;color:var(--w);border:2px dashed var(--p)}.go.alt:hover{background:var(--deep)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+svg{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+#start{text-align:center}#cover svg{width:100%;height:auto;margin-bottom:20px}
+#start p{max-width:56ch;margin:14px auto}
+form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:end;margin-top:22px}
+label{text-align:left;font-size:17px}input{display:block;width:260px;max-width:100%;min-height:48px;margin-top:4px;padding:8px 14px;background:var(--w);color:var(--ink);border:0;border-radius:6px}
+#cast{margin-top:36px}#cast ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#cast li{background:var(--deep);border-radius:6px;padding:6px 14px;font-size:17px}
+</style>
+<section id="start">
+<div id="cover"></div>
+<h1>What the village whispers</h1>
+<p>Three hundred years from now, nobody remembers your character. Not the name, not the face, not a single thing they did. All that survives is a superstition, and grandmothers who swear by it.</p>
+<p>Answer twelve odd questions as your OC to find out which one.</p>
+<form id="f"><label for="name">Who is being forgotten?<input id="name" maxlength="30" autocomplete="off" placeholder="Their name"></label><button class="go">Begin</button></form>
+<div id="cast" hidden><h3>Already forgotten</h3><ul id="castlist"></ul></div>
+</section>
+
+<style>
+#band svg{width:100%;height:auto;margin:4px 0 8px}#count{font-size:17px;color:var(--p)}
+#q{margin:8px 0 22px;font-family:Grenze,Georgia,serif;font-weight:500;font-size:clamp(25px,4.4vw,34px);line-height:1.2;min-height:3.6em}
+#opts{display:grid;gap:12px;margin-bottom:20px}
+#opts button{text-align:left;background:var(--w);color:var(--ink);border:0;border-radius:6px;padding:14px 20px;min-height:56px;font-size:20px;line-height:1.3;outline:2px dashed #8c1c3366;outline-offset:-7px;transition:transform .12s,background .12s}
+#opts button:hover{background:#ffe9a8;transform:translateX(5px)}#opts button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+#opts button.was{background:#ffe9a8}
+</style>
+<section id="quiz" hidden>
+<div id="band"></div><div id="count"></div>
+<h2 id="q" tabindex="-1"></h2><div id="opts"></div>
+<button class="go alt" id="back">Go back</button>
+</section>
+
+<style>
+#top{text-align:center}#motif svg{height:clamp(190px,36vw,270px);width:auto;margin:14px auto 18px}
+#say{font-size:clamp(23px,4vw,30px);line-height:1.25;font-style:italic;max-width:30ch;margin:14px auto 26px;color:var(--y);text-wrap:balance}
+#who{font-size:20px;color:var(--p);margin-bottom:4px}
+.paper{background:var(--w);color:var(--ink);border-radius:8px;padding:26px clamp(18px,4vw,36px);margin:0 0 20px}
+.paper p:last-child{margin:0}
+#why{list-style:none;padding:0;margin:0;display:grid;gap:14px}#why li{border-top:2px dashed #8c1c3355;padding-top:12px}#why b{font-weight:600;display:block}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}details ul{padding-left:20px}details li{margin-bottom:10px}
+#pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+#pick button{background:var(--deep);border:2px solid #0000;border-radius:8px;padding:12px 8px;font-size:17px;line-height:1.2}
+#pick button:hover{border-color:var(--p)}#pick [aria-pressed=true]{border-color:var(--y)}#pick svg{height:62px;width:auto;margin:0 auto 8px}
+#meet{font-size:21px;min-height:5em}#end{margin-top:26px}
+</style>
+<section id="result" hidden>
+<div id="top"><div id="band2"></div><div id="motif"></div><div id="who"></div><h2 id="rname" tabindex="-1"></h2><div id="say"></div></div>
+<div class="paper"><h3>What people swear happens</h3><p id="tale"></p><h3>What was true about them</h3><p id="truth"></p><h3>What they would hate about it</h3><p id="hate"></p></div>
+<div class="paper"><h3>The answers that did it</h3><ul id="why"></ul><details><summary>What every answer was really asking</summary><ul id="all"></ul></details></div>
+<p id="near"></p>
+<h3 style="margin-top:34px">Put two superstitions in one village</h3>
+<p>Pick what the other OC turned into.</p>
+<div id="pick"></div><p id="meet" aria-live="polite"></p>
+<div class="row" id="end"><button class="go" id="again">Forget someone else</button><button class="go alt" id="copy">Copy result to send</button></div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Hidden axes, in order: [for others(+)/own business(-), acts(+)/waits(-), straight(+)/crooked(-)]
+const Q=[
+["The troll under the bridge doesn't take gold. It wants something you won't miss. What do you hand over?",[
+ ["The last word in an argument I'm still having.",[2,-1,0],"They could stop needing to win, if it let somebody else rest."],
+ ["An hour of sleep, payable tonight.",[0,-1,2],"They paid a real price, on time, and didn't haggle."],
+ ["My middle name. I don't have a middle name.",[-1,0,-2],"They paid with something that didn't exist and walked across."],
+ ["Nothing. I tell it which of its planks is rotten, and what I charge.",[-1,2,0],"They arrived owing and left being owed."]]],
+["There is a door in your bedroom wall that wasn't there last night. It's warm. What happens next?",[
+ ["I put a chair against it and have breakfast.",[-2,0,1],"They drew a line around what was theirs, and their day went on."],
+ ["I slide a note under it and wait to see what comes back.",[1,-2,0],"They let the stranger decide how fast this would go."],
+ ["I knock. From my side.",[0,2,1],"They went straight at it, but with manners."],
+ ["I hang a coat over it and tell everyone it's always been there.",[-1,0,-2],"They made it normal by lying about it."]]],
+["A small dragon has fallen asleep on the one thing you need today. What gets rearranged?",[
+ ["The dragon.",[-1,2,0],"Their need was real, so something had to move."],
+ ["My day. I start crossing things off.",[1,-2,1],"They gave up a whole day sooner than wake something small."],
+ ["The thing. I swap it out, very slowly, for a loaf of about the same size.",[0,1,-2],"They got what they wanted and nobody ever knew a trade took place."],
+ ["The corridor. Nobody is slamming a door on my watch.",[2,0,1],"They turned someone else's nap into a duty."]]],
+["A witch sells jars with one sound in each. You can afford one.",[
+ ["A key turning, from the inside.",[-2,0,1],"The best sound they could think of was being safely on their own side of a door."],
+ ["Someone laughing two rooms away at something I missed.",[2,-1,0],"They wanted proof that others were happy, and didn't need to be in the room."],
+ ["The breath a crowd takes just before.",[0,2,-1],"They bought the moment when it's too late to stop."],
+ ["My own voice, saying something I've never said.",[-1,-1,-1],"They bought it so no one else could, and to find out what it might be worth."]]],
+["Your shadow has started arriving places a few seconds before you do. What do you do about it?",[
+ ["Walk faster.",[-1,2,0],"They made it a race."],
+ ["Ask around about what it does while it's waiting.",[0,-2,-1],"They gathered accounts and let the shadow think it was getting away with it."],
+ ["Let it take the blame for something.",[0,1,-2],"They found a use for it before they found an explanation."],
+ ["Agree on a time. We both keep to it.",[1,0,2],"They made a deal with it, and expected to be held to their half."]]],
+["The moon has dropped a button into your soup. It's searching the fields, and hasn't looked your way yet.",[
+ ["I hold it up. When that arm gets tired, I have another arm.",[2,0,1],"They would stand there all night for something that wasn't theirs."],
+ ["I finish the soup.",[-2,-1,0],"Someone else's emergency didn't automatically become their own."],
+ ["I sew it onto my coat and see if the moon has the nerve.",[0,2,-1],"They picked a fight with the sky to see what it would do."],
+ ["I leave it on the windowsill and act surprised in the morning.",[2,0,-2],"They gave it back, and arranged not to be thanked."]]],
+["The ghost in your room at the inn relives the same bad evening every night. The bed is paid for.",[
+ ["I move the furniture, so the evening has to go some other way.",[1,2,-1],"They broke into someone's sorrow and rearranged it, uninvited."],
+ ["I take the chair. It can have the bed.",[2,-1,0],"They couldn't fix it, so they made room for it."],
+ ["I ask downstairs what the room costs without one.",[-2,0,1],"They wanted what had been agreed, and nothing extra."],
+ ["I stay up and count how often it looks at the door.",[0,-2,1],"They noticed the detail that mattered and said nothing."]]],
+["The official map shows a lake where your house is. The mapmaker is very old and has never once been wrong.",[
+ ["I buy a boat.",[2,0,-2],"They would live inside a lie if it spared an old person one bad afternoon."],
+ ["I invite the mapmaker into my kitchen.",[0,2,2],"They let the truth speak for itself, in person, over tea."],
+ ["Good. Now nobody can visit.",[-2,-1,0],"They saw a mistake and heard a locked gate."],
+ ["I read the rest of the map much more carefully.",[0,-2,1],"One wrong thing taught them to look for the others."]]],
+["At a feast of the fair folk, you alone notice the king's shoes don't match.",[
+ ["I swap one of mine under the table, so there are two of us.",[2,1,0],"They took on half the embarrassment before it happened."],
+ ["I tell him. Quietly, but in those words.",[0,1,2],"They trusted a king to survive the truth."],
+ ["I remember which foot.",[-1,-2,0],"They put it away for later. They always had a later in mind."],
+ ["I praise the shoes loudly and watch who agrees.",[0,1,-2],"One small lie showed them every flatterer in the hall."]]],
+["The forest will answer one question. Everyone you came with will hear it.",[
+ ["I ask something I already know the answer to.",[-1,0,1],"Trust had to be earned, even by a forest."],
+ ["I ask what it wishes people would ask.",[2,-1,0],"They spent their one question on the forest."],
+ ["I ask the thing we've all been careful not to mention.",[0,2,2],"They would sooner have it broken and out in the open."],
+ ["I ask which of us it likes best.",[-1,0,-2],"They dropped a spark in dry leaves and looked innocent."]]],
+["You find a gravestone with your name, tomorrow's date, and a spelling mistake.",[
+ ["I fix the spelling.",[-1,0,2],"Whatever else was coming, it would be done properly."],
+ ["I scratch out the date and write \u201cpostponed\u201d.",[0,1,-2],"They treated fate as a clerk who could be fooled."],
+ ["Someone out there really does spell it that way. I go and find them tonight.",[2,2,0],"They found the one reading in which somebody else was in danger, and ran."],
+ ["I sit nearby and see who turns up with flowers.",[0,-2,-1],"They wanted to know who'd come, and wouldn't have admitted it."]]],
+["You're leaving for good. Your house, which is fond of you, hides one thing to make you stay. What?",[
+ ["My coat. It should know I'd walk out cold.",[-2,0,2],"Even something that loved them couldn't make them change course."],
+ ["The present I never gave someone.",[1,-1,0],"The house knew which unfinished thing would weigh on them most."],
+ ["Nothing. I'd hidden it all from the house first.",[-1,-1,-2],"They saw it coming, even from a house, even from a friend."],
+ ["My boots. I'm already down the road in my socks.",[0,2,-1],"By the time anyone thought to stop them, they had gone."]]]
+];
+const R={
+"+++":{n:"The Extra Footsteps",say:"If you hear a second set of footsteps on the night road, don't run. You are being walked home.",
+ tale:"The steps keep exactly to your pace and stop at your gate. People who turn around see nobody, only the dust settling. Wolves don't use that road anymore, and no one can say why.",
+ truth:"They showed up. They didn't ask whether help was wanted, they didn't dress it up, and they stayed until the door was shut. Being near them was the safest place to be, and sometimes a little hard to escape.",
+ hate:"Nobody ever thinks to walk them home.",
+ m:["..ww...........",".wwww..........",".wwww..........",".wwww......ss..",".www......ssss.","..ww......ssss.","..........ssss.",".www......sss..",".www.......ss..","..w............","..........sss..","..........sss..","...........s..."]},
+"++-":{n:"The Wrong Mending",say:"If something of yours is mended overnight in the wrong colour, wear it. Never, ever unpick it.",
+ tale:"Torn sleeves come back with yellow elbows. Broken gates are fixed to open the other way, which turns out to be better. Those who unpick the stitches find their whole house politely reorganised by morning.",
+ truth:"They loved by interfering. If they saw a problem they were already elbow-deep in it, using methods they would explain later or not at all. They were usually right, which made it worse.",
+ hate:"People call it \u201cmischief\u201d. It was a very good plan.",
+ m:["..www...www..",".wwwww.wwwww.","wwwwwwwwwwwww","wwwwwwsysywww","wwwwwyyyyyyww",".wwwwsyyyysw.","..wwwyyyyyy..","...wwwsysy...","....wwwww....",".....www.....","......w......"]},
+"+-+":{n:"The Spare Chair",say:"Always set out one chair too many. If it's pulled back by morning, your troubles were heard.",
+ tale:"No one sees it move. But people who sit up late beside the empty chair find themselves saying the thing out loud at last, and sleep better than they have in years.",
+ truth:"They stayed. They could leave a silence alone, keep a confidence for decades, and be exactly where they said they'd be. People told them everything and only noticed much later how little they'd been told in return.",
+ hate:"For three hundred years, no one has asked the chair how it's doing.",
+ m:["ww.......ww",".w.......w.",".wwwwwwwww.",".w..w.w..w.",".w.ww.ww.w.",".wwwwwwwww.",".w.......w.",".yyyyyyyyy.","yyyyyyyyyyy","ww.......ww",".w.......w.",".wsssssssw.",".w.......w.",".w.......w."]},
+"+--":{n:"The Coin in the Shoe",say:"If you find a coin in your shoe, spend it and say nothing. Say thank you and it turns to a button.",
+ tale:"It's always the exact amount you were short. One farmer stayed up to catch whoever was doing it. He got a button, a cold, and a note reading \u201cwhat coin?\u201d",
+ truth:"They were kind, and would have denied it under oath. They noticed what everyone needed, arranged it from three steps away, and had an alibi ready. Their softness was the best-kept secret they had.",
+ hate:"It's a whole superstition about them being nice. They are mortified.",
+ m:["....yyy......","...yywyy.....","...ywyyy.....","...yyyyy.....","....yyy......",".............",".wwwwwww.....",".sssssss.....",".wwwwwww.....",".wwwwwww.....",".wwwwwwww....",".wwwwwwwwww..",".wwwwwwwwwww.",".wwwwwwwwwww.",".yyy.yyyyyyy."]},
+"-++":{n:"The Listening Bridge",say:"Never make a promise on the old bridge unless you mean it. The bridge will remember for you.",
+ tale:"Liars find it one plank longer every time they cross. Couples used to get engaged there, until a run of very honest conversations. Merchants now walk four miles around.",
+ truth:"Their word was iron, and they assumed yours was too. They said it to your face, did what they'd said, and kept careful track of who hadn't. You never had to wonder where you stood with them.",
+ hate:"The merchants who walk around. Cowards.",
+ m:["....wwwwwww....","..wwwwwwwwwww..",".www.w.w.w.www.","wwwwwwwwwwwwwww","wwww.......wwww","www.........www","ww...........ww","ww..sss...ss.ww","ss....sss....ss","..sss.....sss.."]},
+"-+-":{n:"The Missing Spoon",say:"Never say \u201cwhat's the worst that could happen\u201d after dark. And if you do, count the spoons.",
+ tale:"There will be one missing. It turns up within the week: in a locked church, inside an unbroken egg, or once in the hand of a statue, which had also been moved.",
+ truth:"They ran on nerve. A rule was something to lean on until it gave, and an ordinary evening was a personal insult. Half the village's best stories began with them, and so did most of the repairs.",
+ hate:"Only the spoons made it into legend. They did something MUCH bigger and no one wrote it down.",
+ m:["...www...","..wwwww..",".wwsswww.",".wsswwww.",".wswwwww.",".wwwwwww.","..wwwww..","...www...","....w....","....w....","....w....","....w....","....w....","...yyy...","...yyy..."]},
+"--+":{n:"The Stone Nobody Moves",say:"Plough around the stone in the far field. Don't ask it to move. It has been asked.",
+ tale:"Eleven oxen have tried. The road bends around it, then the wall, then the village itself. In bad storms, though, the sheep all go and stand beside it, and not one has ever been lost there.",
+ truth:"They knew their own edges. They didn't push and wouldn't be pushed, and no amount of charm or shouting ever shifted them once they'd decided. They never advertised it, but things near them stayed standing.",
+ hate:"Children climb on it. (They don't entirely hate this.)",
+ m:["......wwwww....","....wwwwwwwww..","...wwwwwwsswww.","..wwwwwwwwssww.","..wwwwwwwwwwwww",".wwsswwwwwwwwww",".wwwwwwwwwwssww","wwwwwwwwwwwwwww","wwwwwwwwwwwwwww","g.y..g.g..y..gg",".g.g..g..g.g.g."]},
+"---":{n:"The Leaning Candle",say:"If the candle leans toward you while you're talking, change the subject.",
+ tale:"There's no draught. It simply leans, the way a person does when the conversation gets good. Those who finish the secret anyway find that somebody, somewhere, already knows it.",
+ truth:"They watched. They knew which stair creaked and who was lying about the letter, and they let people go on thinking otherwise. Anyone who learned something real about them had been allowed to.",
+ hate:"That anyone noticed the candle at all. Sloppy.",
+ m:[".........y...","........yy...",".......yyy...","......yyyy...",".....yypyy...",".....yppy....","......yy.....","......s......","....wwwww....","....wwwww....","....wwwww....","....wwwww....","....wwwww....",".sssssssssss.","..sssssssss.."]}
+};
+const K=Object.keys(R);
+// Pairings: row/column order follows K
+const P={
+"0|0":"Two sets of extra footsteps follow the same traveller, each trying to let the other go last. The traveller is escorted home for nine hours.",
+"0|1":"You're walked safely to your gate, which has been rebuilt while you were out. The footsteps approve. They also hold the ladder.",
+"0|2":"The safest house in the country. You're walked to the door, and a chair is waiting. The footsteps are told to sit down for once. They sit.",
+"0|3":"The footsteps keep catching someone near the shoes at night. They've agreed never to mention it, and now they patrol together.",
+"0|4":"The footsteps promise on the bridge to keep the road safe. The bridge has never been so impressed. It grows handrails.",
+"0|5":"Every night the footsteps follow the spoon thief, certain they need protecting. The thief is delighted. They've started choosing scarier roads.",
+"0|6":"The footsteps stop by the stone each evening and wait there a while. Neither has ever explained it. It's the best part of both their nights.",
+"0|7":"The candle knows every road the footsteps walk and who they worry about most. One night it burns in the window so they'll be the one guided home.",
+"1|1":"Your coat is mended, then mended better, then mended in retaliation. It now has six sleeves. Both claim it as their finest work.",
+"1|2":"The chair gets repaired while someone is sitting in it. It's the only thing in the village that has ever politely told the mending \u201cno\u201d.",
+"1|3":"One fixes your life loudly, the other pays for the thread and denies it. A perfect criminal partnership, if kindness were a crime.",
+"1|4":"The mending \u201cimproves\u201d the bridge overnight. The bridge, which had asked for nothing, has been in a formal dispute ever since. It is a better bridge.",
+"1|5":"One breaks it at midnight, the other fixes it wrong by dawn. The village now has a clock that chimes soup. Nobody wants it changed back.",
+"1|6":"The stone wakes up wearing a knitted hat. It hasn't moved. The hat hasn't moved either, and it's been forty years.",
+"1|7":"The candle knows what's broken, and the mending can't resist. One tiny lean, and the mending is off. It still thinks it was its own idea.",
+"2|2":"Two empty chairs, side by side, all night. No one knows what was said. Everyone in the house slept beautifully.",
+"2|3":"The chair knows exactly who leaves the coins. It has never said so. Now and then there's a coin on the seat, which is as close to a confession as anyone will get.",
+"2|4":"People practise the truth at the chair, then go and say it on the bridge. Between them, the village has run out of feuds.",
+"2|5":"The spoon thief only sits still in one place in the world. The chair has never asked why. All the missing spoons are under the cushion.",
+"2|6":"Nothing happens, very comfortably, for three centuries. Travellers rate it the most peaceful spot in the kingdom.",
+"2|7":"One hears everything because it's trusted, the other because it's nosy. The chair is the only one who has ever leaned back and asked, \u201cAnd you?\u201d",
+"3|3":"Each keeps secretly paying the other. The same coin has been going round for two hundred years, and both are furious about the mystery donor.",
+"3|4":"\u201cWas it you?\u201d asks the bridge, which cannot abide a lie. A long silence. The coin has not crossed that river since. The bridge thinks very highly of it.",
+"3|5":"The coin quietly pays for everything the spoon breaks. The spoon has noticed, and has begun breaking things belonging to people who deserve a coin.",
+"3|6":"There's a coin at the foot of the stone every spring. The stone doesn't need money. It hasn't moved the coins, either. There are three hundred.",
+"3|7":"The candle has known all along. It's the best secret it owns, and the only one it has never, ever used.",
+"4|4":"Two bridges, one river, one promise each. Neither will be the first to say it's a competition. It is, and the crossing has never been safer.",
+"4|5":"\u201cPromise you won't,\u201d says the bridge. \u201cI promise I'll try,\u201d says the spoon. The bridge has been turning that sentence over for ninety years.",
+"4|6":"They met once, agreed on everything in four words, and have respected each other from a distance ever since. Nobody has got a road past them.",
+"4|7":"The bridge knows what was promised. The candle knows what was meant. Together they're the most feared court in the land.",
+"5|5":"All the spoons are gone. So is the drawer. So, briefly, was the village. Witnesses describe it as the best night of their lives.",
+"5|6":"The spoon has made it a life's mission to make the stone move. So far: paint, goats, opera. On the day it finally gives up, the stone shifts one inch closer.",
+"5|7":"One causes the uproar, the other reads what falls out of everyone's pockets. They insist they aren't working together. They share an alibi.",
+"6|6":"Two stones in one field. Every year, without anyone seeing it, they're a little nearer. Scholars blame the soil.",
+"6|7":"The candle has leaned toward the stone for a century and learned nothing. It has never been so interested in anything.",
+"7|7":"Both lean in. Neither speaks. Each already knows what the other knows about what the other knows. It's either a duel or a romance, and they aren't telling."
+};
+const C={w:"var(--w)",y:"var(--y)",s:"var(--s)",g:"var(--g)",p:"var(--p)"};
+// Cross-stitch renderer: cells is a list of [x,y,colour]
+const stitch=(cells,w,h,label)=>{const d={};for(const[x,y,c]of cells)d[c]=(d[c]||"")+`M${x*10+2} ${y*10+2}l6 6M${x*10+8} ${y*10+2}l-6 6`;
+ return `<svg viewBox="0 0 ${w*10} ${h*10}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>`+Object.entries(d).map(([c,p])=>`<path d="${p}" fill="none" stroke="${C[c]}" stroke-width="3.2" stroke-linecap="round"/>`).join("")+"</svg>"};
+const cells=(m,ox=0,oy=0)=>m.flatMap((r,y)=>[...r].flatMap((c,x)=>c=="."?[]:[[x+ox,y+oy,c]]));
+const motif=k=>stitch(cells(R[k].m),R[k].m[0].length,R[k].m.length,"");
+const diamond=(x,y,c,d)=>{const o=[];for(let i=-2;i<3;i++)for(let j=-2;j<3;j++){const s=Math.abs(i)+Math.abs(j);if(s==2||(s==0))o.push([x+2+i,y+2+j,s?c:d])}return o};
+const TH=["y","s","p","g"];
+const band=picks=>{const o=[];for(let i=0;i<12;i++){const x=i*6+1;if(picks[i]!=null)o.push(...diamond(x,1,TH[picks[i]],"w"));else o.push([x+2,3,"p"])}for(let x=0;x<73;x+=2)o.push([x,0,"w"],[x,6,"w"]);return stitch(o,73,7,"Stitched border, one diamond for each answer")};
+{// cover sampler
+ const o=[],W=85,H=44;
+ for(let x=0;x<W;x++)if(x%4<2)o.push([x,0,"w"],[x,H-1,"w"]);
+ for(let y=2;y<H-1;y++)if(y%4<2)o.push([0,y,"w"],[W-1,y,"w"]);
+ K.forEach((k,i)=>{const m=R[k].m,cx=12+(i%4)*20,cy=i<4?11:33;o.push(...cells(m,Math.round(cx-m[0].length/2),Math.round(cy-m.length/2)))});
+ for(let i=0;i<13;i++)o.push(...diamond(3+i*6+1,20,TH[i%4],"w"));
+ $("cover").innerHTML=stitch(o,W,H,"A cross-stitch sampler showing footprints, a patched heart, a chair, a boot with a coin, a bridge, a spoon, a stone and a candle");
+}
+let name="",picks=[],at=0,order=[],view="start",met=null,saved=[];
+try{saved=JSON.parse(localStorage.getItem("village-cast")||"[]")}catch(e){}
+const shuf=()=>Q.map(()=>[0,1,2,3].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]));
+const score=p=>{const s=[0,0,0],last=[1,1,1];p.forEach((o,i)=>Q[i][1][o][1].forEach((v,a)=>{s[a]+=v;if(v)last[a]=Math.sign(v)}));
+ const sg=s.map((v,a)=>Math.sign(v)||last[a]);return{s,sg,k:sg.map(v=>v>0?"+":"-").join("")}};
+const show=(v,focus)=>{view=v;for(const i of["start","quiz","result"])$(i).hidden=i!=v;({start:drawStart,quiz:drawQ,result:drawR})[v]();if(focus){scrollTo(0,0);$(v=="quiz"?"q":v=="result"?"rname":"name").focus({preventScroll:true})}};
+function drawStart(){$("cast").hidden=!saved.length;$("castlist").replaceChildren(...saved.map(c=>{const l=document.createElement("li");l.textContent=c.n+": "+(R[c.k]?.n||"");return l}))}
+function drawQ(){$("band").innerHTML=band(picks);$("count").textContent=`Question ${at+1} of 12`;$("q").textContent=Q[at][0];
+ $("opts").replaceChildren(...order[at].map(o=>{const b=document.createElement("button");b.textContent=Q[at][1][o][0];if(picks[at]===o)b.className="was";
+ b.onclick=()=>{picks[at]=o;if(at<11){at++;show("quiz",1)}else{met=null;const k=score(picks).k;saved=[...saved.filter(c=>c.n!=name),{n:name,k}].slice(-16);try{localStorage.setItem("village-cast",JSON.stringify(saved))}catch(e){}show("result",1)}};return b}))}
+function drawR(){const{s,sg,k}=score(picks),r=R[k];$("band2").innerHTML=band(picks);$("motif").innerHTML=motif(k);
+ $("who").textContent=`${name} became`;$("rname").textContent=r.n;$("say").textContent=r.say;for(const i of["tale","truth","hate"])$(i).textContent=r[i];
+ const li=i=>{const l=document.createElement("li"),b=document.createElement("b"),o=Q[i][1][picks[i]];b.textContent=o[0];l.append(b,o[2]);return l};
+ const fit=picks.map((o,i)=>[i,Q[i][1][o][1].reduce((t,v,a)=>t+v*sg[a],0)]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(v=>v[0]).sort((a,b)=>a-b);
+ $("why").replaceChildren(...fit.map(li));$("all").replaceChildren(...picks.map((_,i)=>li(i)));
+ const a=s.map(Math.abs).reduce((m,v,i,t)=>v<t[m]?i:m,0),alt=[...k];alt[a]=alt[a]=="+"?"-":"+";
+ $("near").textContent=`In the next valley over, they tell it differently. There, ${name} is ${R[alt.join("")].n}: `+[sg[0]>0?"they say the kindness always had something in it for them.":"they say there was more kindness in it than anyone admits.",sg[1]>0?"they say the boldest thing about them was what they noticed first.":"they say all that waiting ended, once, very suddenly.",sg[2]>0?"they say nobody that honest is ever entirely honest.":"they say that under all the tricks, there was one promise they never broke."][a];
+ $("pick").innerHTML=K.map((q,i)=>`<button data-i="${i}" id="p${i}" aria-pressed="${met===i}">${motif(q)}${R[q].n}</button>`).join("");
+ const me=K.indexOf(k);$("meet").textContent=met==null?"":P[Math.min(me,met)+"|"+Math.max(me,met)]}
+$("f").onsubmit=e=>{e.preventDefault();name=$("name").value.trim()||"Your OC";picks=[];at=0;order=shuf();show("quiz",1)};
+$("back").onclick=()=>{if(at){at--;show("quiz",1)}else show("start",1)};
+$("pick").onclick=e=>{const b=e.target.closest("button");if(b){met=+b.dataset.i;drawR();$("p"+met).focus({preventScroll:true})}};
+$("again").onclick=()=>{$("name").value="";show("start",1)};
+$("copy").onclick=async()=>{const r=R[score(picks).k];try{await navigator.clipboard.writeText(`${name} became ${r.n}.\n${r.say}`);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Couldn't copy, sorry"}setTimeout(()=>$("copy").textContent="Copy result to send",1800)};
+const hot=window.claude?.hot,boot=d=>{if(d&&d.order){({name,picks,at,order,met}=d);$("name").value=d.typed||"";show(d.view)}else show("start")};
+hot?.snapshot?.(()=>({name,picks,at,order,met,view,typed:$("name").value}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
